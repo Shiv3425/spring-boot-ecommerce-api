@@ -1,0 +1,19 @@
+import { ArrowRight, BadgeCheck, Headphones, PackageCheck, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import Button from '../components/Button'
+
+const categoryCards = [
+  ['Electronics','Smart gear for work and play','bg-[#e8e4ff]'],
+  ['Home & living','Useful pieces, thoughtfully picked','bg-[#f7e8d8]'],
+  ['Fashion','Everyday essentials with personality','bg-[#e5f1ea]'],
+]
+
+export default function LandingPage(){
+  return <main className="store-bg min-h-[calc(100vh-72px)]">
+    <section className="page-shell grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+      <div className="max-w-3xl"><div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700"><BadgeCheck className="h-4 w-4"/> Curated products. Secure checkout.</div><h1 className="mt-6 text-5xl font-black leading-[.98] tracking-[-.055em] text-zinc-950 sm:text-6xl lg:text-7xl">Everything you need,<br/><span className="text-violet-600">fused into one shop.</span></h1><p className="mt-6 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg">ShopFusion brings useful products, clear pricing and a straightforward checkout together in one clean shopping experience.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link to="/shop"><Button variant="gradient" icon={ArrowRight} className="w-full sm:w-auto">Shop new arrivals</Button></Link><Link to="/register"><Button variant="ghost" className="w-full sm:w-auto">Create account</Button></Link></div><div className="mt-9 flex flex-wrap gap-5 text-xs font-semibold text-zinc-500"><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600"/> Secure payments</span><span className="flex items-center gap-2"><Truck className="h-4 w-4 text-violet-600"/> Fast checkout</span><span className="flex items-center gap-2"><PackageCheck className="h-4 w-4 text-amber-600"/> Live stock</span></div></div>
+      <div className="relative"><div className="surface soft-grid relative overflow-hidden rounded-[34px] p-5 sm:p-7"><div className="rounded-[28px] bg-zinc-950 p-7 text-white"><p className="text-xs font-bold uppercase tracking-[.18em] text-zinc-400">This week at ShopFusion</p><p className="mt-3 max-w-md text-3xl font-black tracking-tight">Good products don’t need loud design.</p><div className="mt-8 grid grid-cols-2 gap-3"><div className="rounded-2xl bg-white p-5 text-zinc-950"><ShoppingBag className="h-7 w-7 text-violet-600"/><p className="mt-8 text-sm font-black">Fresh arrivals</p><p className="mt-1 text-xs text-zinc-500">Updated from your live catalog.</p></div><div className="rounded-2xl bg-violet-600 p-5"><Headphones className="h-7 w-7"/><p className="mt-8 text-sm font-black">Made to browse</p><p className="mt-1 text-xs text-violet-100">Search, compare, add and checkout.</p></div></div></div></div></div>
+    </section>
+    <section className="page-shell pb-20"><div className="mb-5 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-violet-600">Shop by mood</p><h2 className="mt-1 text-3xl font-black tracking-tight text-zinc-950">Start somewhere useful.</h2></div><Link to="/shop" className="hidden text-sm font-bold text-zinc-700 sm:block">View all products →</Link></div><div className="grid gap-4 md:grid-cols-3">{categoryCards.map(([name,desc,bg])=><Link key={name} to="/shop" className={`rounded-[26px] border border-zinc-200 p-6 transition hover:-translate-y-1 hover:shadow-lg ${bg}`}><p className="text-xl font-black text-zinc-950">{name}</p><p className="mt-2 text-sm leading-6 text-zinc-600">{desc}</p><div className="mt-8 text-sm font-bold text-zinc-900">Browse collection →</div></Link>)}</div></section>
+  </main>
+}
